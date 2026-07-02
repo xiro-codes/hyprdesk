@@ -44,14 +44,28 @@
             cargoLock = {
               lockFile = ./Cargo.lock;
             };
+            nativeBuildInputs = with pkgsWithRust; [
+              pkg-config
+              wrapGAppsHook4
+            ];
+            buildInputs = with pkgsWithRust; [
+              gtk4
+              gtk4-layer-shell
+              glib
+            ];
           };
 
           devShells.default = pkgsWithRust.mkShell {
             nativeBuildInputs = with pkgsWithRust; [
               rustToolchain
               pkg-config
+              wrapGAppsHook4
             ];
-            buildInputs = with pkgsWithRust; [ ];
+            buildInputs = with pkgsWithRust; [
+              gtk4
+              gtk4-layer-shell
+              glib
+            ];
 
             shellHook = ''
               echo "🦀 Rust CLI Dev Environment Loaded"
