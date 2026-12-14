@@ -14,7 +14,7 @@ pub struct Config {
 
 pub fn load_config() -> Config {
     if let Some(mut config_path) = dirs::config_dir() {
-        config_path.push("hypr-desktop");
+        config_path.push("hyprdesk");
         
         if !config_path.exists() {
             let _ = fs::create_dir_all(&config_path);

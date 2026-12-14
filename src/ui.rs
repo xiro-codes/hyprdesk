@@ -28,17 +28,22 @@ pub fn build_ui(app: &Application) {
     window.set_anchor(Edge::Left, true);
     window.set_anchor(Edge::Right, true); // FULL screen
     window.set_exclusive_zone(0);
-    window.maximize();
 
     let scrolled_window = ScrolledWindow::builder()
-        .hscrollbar_policy(gtk4::PolicyType::Never)
+        .hscrollbar_policy(gtk4::PolicyType::External)
         .vscrollbar_policy(gtk4::PolicyType::Automatic)
+        .propagate_natural_width(false)
+        .propagate_natural_height(false)
         .overlay_scrolling(true)
+        .hexpand(true)
+        .vexpand(true)
         .build();
 
     let main_grid = Grid::builder()
-        .halign(Align::Start)
-        .valign(Align::Start)
+        .halign(Align::Fill)
+        .valign(Align::Fill)
+        .hexpand(true)
+        .vexpand(true)
         .row_spacing(16)
         .column_spacing(16)
         .margin_top(16)
@@ -46,7 +51,7 @@ pub fn build_ui(app: &Application) {
         .margin_start(16)
         .margin_end(16)
         .column_homogeneous(true)
-        .row_homogeneous(false)
+        .row_homogeneous(true)
         .build();
 
     scrolled_window.set_child(Some(&main_grid));
@@ -107,9 +112,8 @@ pub fn refresh_panels(main_grid: &Grid, config: &Config, clipboard: &Rc<RefCell<
         let panel = Box::builder()
             .orientation(Orientation::Vertical)
             .css_classes(vec!["folder-panel"])
-            .hexpand(false)
-            .vexpand(false)
-            .width_request(380)
+            .hexpand(true)
+            .vexpand(true)
             .build();
 
         let title_text = folder_conf.name.clone().unwrap_or_else(|| {
@@ -131,6 +135,7 @@ pub fn refresh_panels(main_grid: &Grid, config: &Config, clipboard: &Rc<RefCell<
             .row_spacing(16)
             .column_spacing(16)
             .column_homogeneous(true)
+            .hexpand(true)
             .build();
 
         populate_folder(
@@ -142,9 +147,11 @@ pub fn refresh_panels(main_grid: &Grid, config: &Config, clipboard: &Rc<RefCell<
         );
 
         let inner_scroll = ScrolledWindow::builder()
-            .hscrollbar_policy(gtk4::PolicyType::Never)
+            .hscrollbar_policy(gtk4::PolicyType::External)
             .vscrollbar_policy(gtk4::PolicyType::Automatic)
+            .hexpand(true)
             .vexpand(true)
+            .propagate_natural_width(false)
             .propagate_natural_height(false)
             .overlay_scrolling(true)
             .build();
@@ -238,10 +245,13 @@ pub fn populate_folder(
 
         let label = Label::builder()
             .label(&name)
+            .wrap(true)
+            .wrap_mode(gtk4::pango::WrapMode::WordChar)
             .max_width_chars(12)
             .ellipsize(gtk4::pango::EllipsizeMode::End)
             .lines(2)
             .justify(gtk4::Justification::Center)
+            .halign(Align::Center)
             .build();
 
         item_box.append(&image);

@@ -6,7 +6,7 @@ mod utils;
 
 use gtk4::{prelude::*, Application};
 
-const APP_ID: &str = "org.tod.hypr-desktop";
+const APP_ID: &str = "org.tod.hyprdesk";
 
 fn main() {
     let app = Application::builder().application_id(APP_ID).build();

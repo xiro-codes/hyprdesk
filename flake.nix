@@ -1,20 +1,24 @@
 {
-  description = "A standard Rust CLI application";
+  description = "An interactive desktop for Hyprland";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     flake-parts = {
-      url = "github:hercules-ci/flake-parts/71a3a77326609675e9f8b51084cf23d5d1945899";
+      url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     rust-overlay = {
-      url = "github:oxalica/rust-overlay/366ea19e0e55b768f74b7a0b2a20f847e7ae828d";
+      url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
   outputs =
-    inputs@{ flake-parts, rust-overlay, ... }:
+    { self, ... }@args:
+    let
+      inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
+      inherit (inputs) flake-parts rust-overlay;
+    in
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
         "x86_64-linux"
@@ -38,7 +42,7 @@
         {
           formatter = pkgs.nixfmt;
           packages.default = pkgsWithRust.rustPlatform.buildRustPackage {
-            pname = "rust-cli";
+            pname = "hyprdesk";
             version = "0.1.0";
             src = ./.;
             cargoLock = {
@@ -68,7 +72,7 @@
             ];
 
             shellHook = ''
-              echo "🦀 Rust CLI Dev Environment Loaded"
+              echo "🦀 hyprdesk Dev Environment Loaded"
               echo "Rust version: $(rustc --version)"
               if [ ! -f Cargo.toml ]; then
                 echo "=> No Cargo.toml found. Run 'cargo init' to set up a new project."

@@ -25,6 +25,7 @@ pub fn show_item_context_menu(
     popover.set_parent(widget);
     popover.set_pointing_to(Some(&gtk4::gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
     popover.set_has_arrow(false);
+    popover.connect_closed(|p| p.unparent());
 
     let vbox = Box::new(Orientation::Vertical, 0);
 
@@ -115,6 +116,7 @@ pub fn show_rename_popover(
 ) {
     let popover = Popover::new();
     popover.set_parent(widget);
+    popover.connect_closed(|p| p.unparent());
     
     let vbox = Box::new(Orientation::Vertical, 4);
     vbox.set_margin_top(8);
@@ -185,6 +187,7 @@ pub fn show_bg_context_menu(
     popover.set_parent(widget);
     popover.set_pointing_to(Some(&gtk4::gdk::Rectangle::new(x as i32, y as i32, 1, 1)));
     popover.set_has_arrow(false);
+    popover.connect_closed(|p| p.unparent());
 
     let vbox = Box::new(Orientation::Vertical, 0);
 
